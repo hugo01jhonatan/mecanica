@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mecânica J-Imports | Nacionais e Importados | Rio do Sul, SC</title>
+  <meta name="description" content="Oficina especializada em câmbios automáticos, retífica de motores e manutenção de veículos importados e linha premium. Rio do Sul, SC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:      #080808;
+      --surface:    #111111;
+      --surface-2:  #1A1A1A;
+      --surface-3:  #222222;
+      --red:        #CC1F1F;
+      --red-light:  #E03030;
+      --red-dark:   #961515;
+      --red-glow:   rgba(204,31,31,0.12);
+      --white:      #F0F0F0;
+      --muted:      #8A8A8A;
+      --muted-2:    #3A3A3A;
+      --border:     #1F1F1F;
+      --border-2:   #2C2C2C;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* ── NAV ─────────────────────────────── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      height:68px;padding:0 2rem;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(8,8,8,0.94);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo-icon{display:flex;gap:4px;align-items:center}
+    .slash{width:7px;height:26px;background:var(--red);transform:skewX(-12deg)}
+    .slash:first-child{opacity:.5}
+    .nav-brand-name{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:21px;font-weight:700;
+      color:var(--white);line-height:1;letter-spacing:.02em;
+    }
+    .nav-brand-sub{
+      font-size:10px;font-weight:400;color:var(--muted);
+      letter-spacing:.14em;text-transform:uppercase;margin-top:2px;
+    }
+    .nav-right{display:flex;align-items:center;gap:1.25rem}
+    .nav-phone{
+      font-size:14px;color:var(--muted);text-decoration:none;
+      transition:color .2s;
+    }
+    .nav-phone:hover{color:var(--white)}
+    .btn-wpp{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#1ebe57;color:#fff;text-decoration:none;
+      padding:8px 18px;border-radius:6px;
+      font-size:13px;font-weight:600;letter-spacing:.02em;
+      transition:background .2s;
+    }
+    .btn-wpp:hover{background:#17a84c}
+    .btn-wpp svg{width:15px;height:15px;fill:white;flex-shrink:0}
+
+    /* ── HERO ────────────────────────────── */
+    .hero{
+      min-height:100vh;display:flex;align-items:center;
+      padding:120px 2rem 80px;position:relative;overflow:hidden;
+    }
+    .hero-glow{
+      position:absolute;right:-10%;top:20%;
+      width:700px;height:700px;border-radius:50%;
+      background:radial-gradient(circle,rgba(204,31,31,.09) 0%,transparent 65%);
+      pointer-events:none;
+    }
+    .hero-lines{
+      position:absolute;right:0;top:0;bottom:0;width:55%;
+      opacity:.025;
+      background:repeating-linear-gradient(
+        -12deg,
+        var(--red) 0,var(--red) 2px,
+        transparent 2px,transparent 38px
+      );
+      pointer-events:none;
+    }
+    .hero-content{position:relative;max-width:680px}
+    .hero-eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      font-size:11px;font-weight:500;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--red);
+      margin-bottom:1.5rem;
+    }
+    .hero-eyebrow::before{
+      content:'';display:inline-block;
+      width:22px;height:1.5px;background:var(--red);
+    }
+    .hero-title{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(50px,9vw,88px);
+      font-weight:800;line-height:.92;
+      text-transform:uppercase;
+      margin-bottom:1.75rem;
+      letter-spacing:-.01em;
+    }
+    .hero-title .line-red{color:var(--red);display:block}
+    .hero-title .line-dim{color:#5A5A5A;display:block}
+    .hero-body{
+      font-size:16px;color:var(--muted);line-height:1.75;
+      max-width:520px;margin-bottom:2.5rem;
+    }
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:10px;
+      background:var(--red);color:#fff;text-decoration:none;
+      padding:14px 28px;border-radius:7px;
+      font-size:15px;font-weight:600;
+      transition:background .2s;
+    }
+    .btn-primary:hover{background:var(--red-light)}
+    .btn-primary svg{width:18px;height:18px;fill:white;flex-shrink:0}
+    .btn-outline{
+      display:inline-flex;align-items:center;gap:10px;
+      background:transparent;color:var(--white);text-decoration:none;
+      padding:14px 28px;border-radius:7px;
+      font-size:15px;font-weight:500;
+      border:1px solid var(--border-2);
+      transition:border-color .2s,color .2s;
+    }
+    .btn-outline:hover{border-color:#555;color:var(--white)}
+    .btn-outline svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .hero-stats{
+      display:flex;gap:2.5rem;flex-wrap:wrap;
+      margin-top:3.5rem;padding-top:2.5rem;
+      border-top:1px solid var(--border);
+    }
+    .stat-val{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:38px;font-weight:700;line-height:1;
+      color:var(--white);
+    }
+    .stat-lbl{
+      font-size:11px;color:var(--muted);margin-top:5px;
+      text-transform:uppercase;letter-spacing:.08em;line-height:1.4;
+    }
+
+    /* ── DIVIDER ─────────────────────────── */
+    .divider-line{
+      height:1px;
+      background:linear-gradient(90deg,var(--red) 0%,transparent 60%);
+      max-width:1200px;margin:0 auto;
+    }
+
+    /* ── SECTION COMMONS ─────────────────── */
+    .section{padding:90px 2rem;max-width:1200px;margin:0 auto}
+    .sec-label{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:11px;font-weight:500;letter-spacing:.16em;
+      text-transform:uppercase;color:var(--red);margin-bottom:1rem;
+    }
+    .sec-label::before{content:'';display:inline-block;width:18px;height:1.5px;background:var(--red)}
+    .sec-title{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(32px,5vw,52px);
+      font-weight:700;text-transform:uppercase;
+      line-height:1.05;margin-bottom:.4rem;
+    }
+    .sec-title .red{color:var(--red)}
+    .sec-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:3rem}
+
+    /* ── SERVICES ────────────────────────── */
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1px;background:var(--border);
+      border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;
+    }
+    .svc-card{
+      background:var(--surface);padding:2rem 1.75rem;
+      position:relative;transition:background .2s;
+      cursor:default;
+    }
+    .svc-card:hover{background:var(--surface-2)}
+    .svc-card::after{
+      content:'';position:absolute;left:0;top:0;bottom:0;
+      width:3px;background:var(--red);
+      transform:scaleY(0);transform-origin:top;
+      transition:transform .3s ease;
+    }
+    .svc-card:hover::after{transform:scaleY(1)}
+    .svc-card.featured{
+      background:linear-gradient(165deg,var(--surface-2),var(--surface));
+    }
+    .svc-card.featured::after{transform:scaleY(1)}
+    .svc-badge{
+      position:absolute;top:1.25rem;right:1.25rem;
+      font-size:9.5px;font-weight:700;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--red);
+      border:1px solid rgba(204,31,31,.35);
+      background:var(--red-glow);
+      padding:4px 9px;border-radius:5px;
+    }
+    .svc-icon{
+      width:42px;height:42px;border-radius:8px;
+      background:var(--red-glow);
+      border:1px solid rgba(204,31,31,.2);
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:1.25rem;
+    }
+    .svc-card.featured .svc-icon{
+      width:48px;height:48px;background:var(--red);border-color:var(--red);
+    }
+    .svc-card.featured .svc-icon svg{stroke:#fff}
+    .svc-icon svg{
+      width:20px;height:20px;
+      stroke:var(--red);fill:none;
+      stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+    }
+    .svc-name{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:20px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.02em;
+      margin-bottom:.6rem;line-height:1.1;
+    }
+    .svc-card.featured .svc-name{font-size:22px}
+    .svc-desc{font-size:13.5px;color:var(--muted);line-height:1.65}
+
+    /* ── BRANDS MARQUEE ──────────────────── */
+    .brands-strip{
+      background:var(--surface);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      padding:2.5rem 0;overflow:hidden;
+    }
+    .brands-strip-label{
+      text-align:center;font-size:11px;font-weight:500;
+      letter-spacing:.16em;text-transform:uppercase;
+      color:var(--muted-2);margin-bottom:1.75rem;
+    }
+    .marquee-wrap{overflow:hidden;position:relative}
+    .marquee-wrap::before,
+    .marquee-wrap::after{
+      content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;
+    }
+    .marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+    .marquee-wrap::after{right:0;background:linear-gradient(-90deg,var(--surface),transparent)}
+    .marquee-track{
+      display:flex;gap:3rem;width:max-content;align-items:center;
+      animation:marquee 30s linear infinite;
+    }
+    .marquee-track:hover{animation-play-state:paused}
+    .brand-name{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:18px;font-weight:700;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--muted-2);
+      white-space:nowrap;transition:color .2s;user-select:none;
+    }
+    .marquee-track:hover .brand-name{color:#5A5A5A}
+    .brand-sep{color:var(--red);font-size:14px;opacity:.5}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ── TESTIMONIALS ─────────────────────── */
+    .testi-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;
+    }
+    .testi-card{
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:12px;padding:1.75rem;
+      display:flex;flex-direction:column;gap:1rem;
+    }
+    .testi-stars{display:flex;gap:3px}
+    .testi-stars svg{width:15px;height:15px;fill:var(--red);stroke:none}
+    .testi-text{font-size:14px;color:var(--white);line-height:1.7}
+    .testi-author{display:flex;align-items:center;gap:10px;margin-top:auto}
+    .testi-avatar{
+      width:38px;height:38px;border-radius:50%;
+      background:var(--surface-3);border:1px solid var(--border-2);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Barlow Condensed',sans-serif;font-weight:700;
+      font-size:15px;color:var(--red);flex-shrink:0;
+    }
+    .testi-name{font-size:13px;font-weight:600;color:var(--white)}
+    .testi-car{font-size:11.5px;color:var(--muted)}
+    .testi-note{
+      font-size:11px;color:var(--muted-2);text-align:center;
+      margin-top:1.5rem;font-style:italic;
+    }
+
+    /* ── HOURS ─────────────────────────────── */
+    .hours-card{
+      background:var(--surface-2);border:1px solid var(--border-2);
+      border-radius:8px;padding:1.1rem 1.25rem;margin-top:1.5rem;
+    }
+    .hours-title{
+      font-size:10px;text-transform:uppercase;letter-spacing:.12em;
+      color:var(--muted);margin-bottom:.6rem;
+    }
+    .hours-row{
+      display:flex;justify-content:space-between;
+      font-size:13.5px;padding:3px 0;color:var(--white);
+    }
+    .hours-row span:last-child{color:var(--muted)}
+    .hours-row.closed span:last-child{color:var(--red)}
+
+    /* ── ABOUT ───────────────────────────── */
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:start}
+    .about-body p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:1.2rem}
+    .about-body p strong{color:var(--white);font-weight:500}
+    .about-nums{
+      display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;
+    }
+    .num-card{
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:8px;padding:1.25rem 1.25rem 1rem;
+    }
+    .num-val{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:34px;font-weight:700;color:var(--red);line-height:1;
+    }
+    .num-lbl{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
+    .brands-card{
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:12px;padding:1.75rem;
+    }
+    .brands-card-title{
+      font-size:11px;font-weight:500;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--muted);
+      margin-bottom:1.25rem;
+    }
+    .pills{display:flex;flex-wrap:wrap;gap:7px}
+    .pill{
+      font-size:12px;font-weight:500;
+      padding:5px 12px;border-radius:5px;
+      background:var(--surface-2);border:1px solid var(--border-2);
+      color:var(--muted);transition:border-color .2s,color .2s;cursor:default;
+    }
+    .pill:hover{border-color:var(--muted-2);color:var(--white)}
+
+    /* ── CONTACT ─────────────────────────── */
+    .contact-wrap{background:var(--surface);border-top:1px solid var(--border)}
+    .contact-inner{
+      max-width:1200px;margin:0 auto;
+      padding:90px 2rem;
+      display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;
+    }
+    .contact-body{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+    .contact-items{display:flex;flex-direction:column;gap:1.1rem;margin-bottom:2rem}
+    .c-item{display:flex;align-items:flex-start;gap:14px}
+    .c-icon{
+      width:38px;height:38px;border-radius:7px;flex-shrink:0;
+      background:var(--red-glow);border:1px solid rgba(204,31,31,.2);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .c-icon svg{width:16px;height:16px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .c-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+    .c-val{font-size:15px;color:var(--white)}
+    .c-val a{color:var(--white);text-decoration:none;transition:color .2s}
+    .c-val a:hover{color:var(--red)}
+    .map-frame{
+      background:var(--surface-2);border:1px solid var(--border);
+      border-radius:12px;overflow:hidden;aspect-ratio:4/3;
+    }
+    .map-frame iframe{width:100%;height:100%;border:none;display:block}
+
+    /* ── FOOTER ──────────────────────────── */
+    footer{
+      background:var(--black);border-top:1px solid var(--border);
+      padding:2rem;text-align:center;
+    }
+    .footer-logo{
+      display:inline-flex;align-items:center;gap:10px;
+      margin-bottom:.75rem;
+    }
+    .footer-brand{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:20px;font-weight:700;
+    }
+    .footer-brand .r{color:var(--red)}
+    .footer-text{font-size:13px;color:var(--muted);line-height:1.8}
+
+    /* ── RESPONSIVE ──────────────────────── */
+    @media(max-width:900px){
+      .services-grid{grid-template-columns:1fr 1fr}
+      .about-grid{grid-template-columns:1fr;gap:2.5rem}
+      .contact-inner{grid-template-columns:1fr;gap:2.5rem}
+      .testi-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:640px){
+      nav{padding:0 1rem}
+      .nav-phone{display:none}
+      .hero{padding:100px 1.25rem 60px}
+      .hero-stats{gap:1.5rem}
+      .section{padding:60px 1.25rem}
+      .services-grid{grid-template-columns:1fr}
+      .about-nums{grid-template-columns:1fr 1fr}
+      .contact-inner{padding:60px 1.25rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <div class="slash"></div>
+      <div class="slash"></div>
+    </div>
+    <div>
+      <div class="nav-brand-name">J-Imports</div>
+      <div class="nav-brand-sub">Mecânica</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a href="tel:4735211655" class="nav-phone">(47) 3521-1655</a>
+    <a href="https://wa.me/5547988657906?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20serviço." class="btn-wpp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Rio do Sul, SC — Nacionais e Importados</div>
+    <h1 class="hero-title">
+      Especialistas
+      <span class="line-red">Em Importados</span>
+      <span class="line-dim">& Câmbios</span>
+    </h1>
+    <p class="hero-body">
+      Oficina especializada em câmbios automáticos, retífica de motores e manutenção de veículos importados e linha premium. Do Land Rover ao Volkswagen, seu carro recebe o cuidado técnico que merece.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5547988657906?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20serviço." class="btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="tel:4735211655" class="btn-outline">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        (47) 3521-1655
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">12k+</div>
+        <div class="stat-lbl">Seguidores<br>no Instagram</div>
+      </div>
+      <div>
+        <div class="stat-val">15+</div>
+        <div class="stat-lbl">Marcas<br>atendidas</div>
+      </div>
+      <div>
+        <div class="stat-val">100%</div>
+        <div class="stat-lbl">Foco em<br>linha premium</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ── SERVICES ── -->
+<div class="section" id="servicos">
+  <p class="sec-label">Nossos serviços</p>
+  <h2 class="sec-title">O que <span class="red">fazemos</span></h2>
+  <p class="sec-sub">Do diagnóstico à entrega, cuidamos do seu veículo com precisão técnica e seriedade.</p>
+
+  <div class="services-grid">
+
+    <div class="svc-card featured">
+      <span class="svc-badge">Especialidade</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+      </div>
+      <h3 class="svc-name">Câmbios Automáticos</h3>
+      <p class="svc-desc">Especialidade da casa. Retífica e revisão completa de câmbios automáticos, CVT e dupla embreagem para nacionais e importados.</p>
+    </div>
+
+    <div class="svc-card featured">
+      <span class="svc-badge">Especialidade</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <h3 class="svc-name">Retífica de Motores</h3>
+      <p class="svc-desc">Conserto completo e retífica de motores nacionais e importados. Especialistas em motores Land Rover, BMW, Mercedes-Benz, Audi e outros da linha premium.</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3 class="svc-name">Manutenção Geral</h3>
+      <p class="svc-desc">Revisões preventivas e corretivas completas: troca de óleo, filtros, correias, fluidos e tudo que seu veículo precisa para rodar com segurança.</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3 class="svc-name">Diagnóstico Computadorizado</h3>
+      <p class="svc-desc">Leitura e análise de falhas com scanner automotivo de última geração. Identificamos o problema com precisão antes de qualquer intervenção.</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h3 class="svc-name">Suspensão & Freios</h3>
+      <p class="svc-desc">Revisão de suspensão, amortecedores, pastilhas e discos de freio com peças de qualidade para garantir dirigibilidade e segurança.</p>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <h3 class="svc-name">Linha Premium & Importados</h3>
+      <p class="svc-desc">Atendimento especializado para veículos importados e da linha premium. Equipamentos específicos e técnicos treinados para cada fabricante.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── BRANDS MARQUEE ── -->
+<div class="brands-strip" id="marcas">
+  <p class="brands-strip-label">Marcas que atendemos</p>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="brand-name">Land Rover</span><span class="brand-sep">•</span>
+      <span class="brand-name">BMW</span><span class="brand-sep">•</span>
+      <span class="brand-name">Mercedes-Benz</span><span class="brand-sep">•</span>
+      <span class="brand-name">Audi</span><span class="brand-sep">•</span>
+      <span class="brand-name">Volkswagen</span><span class="brand-sep">•</span>
+      <span class="brand-name">Ford</span><span class="brand-sep">•</span>
+      <span class="brand-name">Chevrolet</span><span class="brand-sep">•</span>
+      <span class="brand-name">Toyota</span><span class="brand-sep">•</span>
+      <span class="brand-name">Hyundai</span><span class="brand-sep">•</span>
+      <span class="brand-name">Honda</span><span class="brand-sep">•</span>
+      <span class="brand-name">Renault</span><span class="brand-sep">•</span>
+      <span class="brand-name">Fiat</span><span class="brand-sep">•</span>
+      <span class="brand-name">Peugeot</span><span class="brand-sep">•</span>
+      <span class="brand-name">Nissan</span><span class="brand-sep">•</span>
+      <span class="brand-name">Citroën</span><span class="brand-sep">•</span>
+      <!-- duplicate for seamless loop -->
+      <span class="brand-name">Land Rover</span><span class="brand-sep">•</span>
+      <span class="brand-name">BMW</span><span class="brand-sep">•</span>
+      <span class="brand-name">Mercedes-Benz</span><span class="brand-sep">•</span>
+      <span class="brand-name">Audi</span><span class="brand-sep">•</span>
+      <span class="brand-name">Volkswagen</span><span class="brand-sep">•</span>
+      <span class="brand-name">Ford</span><span class="brand-sep">•</span>
+      <span class="brand-name">Chevrolet</span><span class="brand-sep">•</span>
+      <span class="brand-name">Toyota</span><span class="brand-sep">•</span>
+      <span class="brand-name">Hyundai</span><span class="brand-sep">•</span>
+      <span class="brand-name">Honda</span><span class="brand-sep">•</span>
+      <span class="brand-name">Renault</span><span class="brand-sep">•</span>
+      <span class="brand-name">Fiat</span><span class="brand-sep">•</span>
+      <span class="brand-name">Peugeot</span><span class="brand-sep">•</span>
+      <span class="brand-name">Nissan</span><span class="brand-sep">•</span>
+      <span class="brand-name">Citroën</span><span class="brand-sep">•</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<div class="section" id="sobre">
+  <div class="about-grid">
+    <div class="about-body">
+      <p class="sec-label">Sobre nós</p>
+      <h2 class="sec-title">Precisão técnica<br>em cada <span class="red">detalhe</span></h2>
+      <p>A <strong>Mecânica J-Imports</strong> é especializada no atendimento de veículos importados e linha premium, com foco em <strong>câmbios automáticos</strong> e <strong>retífica de motores</strong>.</p>
+      <p>Nossa equipe é treinada para lidar com as tecnologias mais avançadas dos veículos premium — de um Land Rover a um Volkswagen, cada carro recebe o cuidado técnico que merece.</p>
+      <p>Localizada em <strong>Rio do Sul, SC</strong>, atendemos clientes de toda a região com seriedade, transparência e diagnóstico preciso antes de qualquer intervenção.</p>
+      <div class="about-nums">
+        <div class="num-card">
+          <div class="num-val">15+</div>
+          <div class="num-lbl">Marcas atendidas</div>
+        </div>
+        <div class="num-card">
+          <div class="num-val">12k+</div>
+          <div class="num-lbl">Seguidores no Instagram</div>
+        </div>
+        <div class="num-card">
+          <div class="num-val">Rio do Sul</div>
+          <div class="num-lbl">SC — atendimento regional</div>
+        </div>
+        <div class="num-card">
+          <div class="num-val">100%</div>
+          <div class="num-lbl">Foco em qualidade</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="brands-card">
+        <p class="brands-card-title">Marcas atendidas</p>
+        <div class="pills">
+          <span class="pill">Land Rover</span>
+          <span class="pill">Range Rover</span>
+          <span class="pill">BMW</span>
+          <span class="pill">Mercedes-Benz</span>
+          <span class="pill">Audi</span>
+          <span class="pill">Volkswagen</span>
+          <span class="pill">Ford</span>
+          <span class="pill">Chevrolet</span>
+          <span class="pill">Hyundai</span>
+          <span class="pill">Toyota</span>
+          <span class="pill">Honda</span>
+          <span class="pill">Renault</span>
+          <span class="pill">Fiat</span>
+          <span class="pill">Peugeot</span>
+          <span class="pill">Nissan</span>
+          <span class="pill">Citroën</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TESTIMONIALS (placeholder - trocar por avaliações reais do Google) ── -->
+<div class="section" id="depoimentos">
+  <p class="sec-label">O que dizem nossos clientes</p>
+  <h2 class="sec-title">Confiança em cada <span class="red">entrega</span></h2>
+  <p class="sec-sub">Depoimentos reais de clientes que confiaram seus veículos à J-Imports.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="testi-text">"Levei meu câmbio CVT pra três oficinas antes e nenhuma resolveu. Na J-Imports diagnosticaram certo na primeira vez e devolveram o carro funcionando perfeito."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Cliente — Rio do Sul</div>
+          <div class="testi-car">Land Rover Evoque</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="testi-text">"Atendimento transparente, mostraram a peça que estava com defeito e explicaram tudo antes de fechar o serviço. Recomendo pra quem tem importado."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <div class="testi-name">Cliente — Rio do Sul</div>
+          <div class="testi-car">BMW 320i</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="testi-text">"Motor retificado com peças de qualidade e prazo cumprido. Hoje é a única oficina que confio o carro pra deixar."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">T</div>
+        <div>
+          <div class="testi-name">Cliente — Rio do Sul</div>
+          <div class="testi-car">Mercedes-Benz C180</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="testi-note">* Depoimentos ilustrativos — substituir por avaliações reais do Google / clientes da J-Imports</p>
+</div>
+
+<!-- ── CONTACT ── -->
+<div class="contact-wrap" id="contato">
+  <div class="contact-inner">
+    <div>
+      <p class="sec-label">Fale conosco</p>
+      <h2 class="sec-title">Agende seu <span class="red">serviço</span></h2>
+      <p class="contact-body">Entre em contato pelo WhatsApp ou telefone para agendar sua visita. Estamos prontos para atender seu veículo com a atenção que ele merece.</p>
+
+      <div class="contact-items">
+        <div class="c-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Telefone fixo</div>
+            <div class="c-val"><a href="tel:4735211655">(47) 3521-1655</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">WhatsApp</div>
+            <div class="c-val"><a href="https://wa.me/5547988657906" target="_blank" rel="noopener">(47) 98865-7906</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Endereço</div>
+            <div class="c-val">Tv. Ângelo Lenzi, 39 — Rio do Sul, SC</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <div class="c-lbl">Instagram</div>
+            <div class="c-val"><a href="https://instagram.com/mecjimports" target="_blank" rel="noopener">@mecjimports</a></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/5547988657906?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20serviço%20na%20J-Imports." class="btn-primary" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:white;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+
+      <div class="hours-card">
+        <div class="hours-title">Horário de atendimento</div>
+        <div class="hours-row"><span>Segunda a Sexta</span><span>08:00 — 18:00</span></div>
+        <div class="hours-row"><span>Sábado</span><span>08:00 — 12:00</span></div>
+        <div class="hours-row closed"><span>Domingo</span><span>Fechado</span></div>
+      </div>
+    </div>
+
+    <div class="map-frame">
+      <iframe
+        src="https://maps.google.com/maps?q=Travessa+Angelo+Lenzi+39+Rio+do+Sul+SC+Brazil&output=embed"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização da Mecânica J-Imports">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-icon" style="gap:3px">
+      <div class="slash" style="width:6px;height:20px;opacity:.5"></div>
+      <div class="slash" style="width:6px;height:20px"></div>
+    </div>
+    <div class="footer-brand">Mecânica <span class="r">J-Imports</span></div>
+  </div>
+  <p class="footer-text">Nacionais e Importados — Tv. Ângelo Lenzi, 39 · Rio do Sul, SC</p>
+  <p class="footer-text">(47) 3521-1655 &nbsp;·&nbsp; 47 98865-7906 &nbsp;·&nbsp; @mecjimports</p>
+  <p class="footer-text" style="margin-top:.75rem;font-size:12px;color:#3A3A3A">© 2025 Mecânica J-Imports. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
